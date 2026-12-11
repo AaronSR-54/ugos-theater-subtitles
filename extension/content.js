@@ -1,5 +1,5 @@
-/* Teatro UGOS · Subtítulos
- * Panel de estilo para los subtítulos del reproductor web de Teatro (UGOS).
+/* Teatro UGOS · Subtitles
+ * Style panel for the UGOS Theater web player.
  */
 (() => {
   'use strict';
@@ -24,7 +24,7 @@
   });
 
   const FONTS = [
-    { id: 'system', label: 'Sistema', stack: 'system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif' },
+    { id: 'system', label: 'System', stack: 'system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif' },
     { id: 'hanken', label: 'Hanken Grotesk', stack: '"Hanken Grotesk", system-ui, sans-serif' },
     { id: 'archivo', label: 'Archivo', stack: 'Archivo, "Hanken Grotesk", system-ui, sans-serif' },
     { id: 'noto', label: 'Noto Sans', stack: '"Noto Sans", system-ui, sans-serif' },
@@ -43,6 +43,99 @@
     grande: { font: 'archivo', size: 52, weight: '700', italic: false, letterSpacing: 0, background: 0.25, bottom: 110, outline: true, shadow: true, align: 'center' }
   };
 
+  const LANG = (() => {
+    const forced = new URLSearchParams(location.search).get('ugos-lang');
+    if (forced === 'es' || forced === 'en') return forced;
+    return (navigator.language || 'en').toLowerCase().startsWith('es') ? 'es' : 'en';
+  })();
+
+  const I18N = {
+    es: {
+      panelTitle: 'Estilo de subtítulos',
+      title: 'Subtítulos',
+      subtitle: 'Teatro · UGOS',
+      close: 'Cerrar',
+      preview: 'Así se verán tus subtítulos',
+      presetCine: 'Cine',
+      presetLegible: 'Legible',
+      presetMinimal: 'Minimal',
+      presetGrande: 'Grande',
+      typography: 'Tipografía',
+      font: 'Fuente',
+      fontSystem: 'Sistema',
+      custom: 'Personalizada…',
+      customFont: 'Nombre de la fuente',
+      customPlaceholder: 'Ej.: Fira Sans, Inter…',
+      size: 'Tamaño',
+      weight: 'Grosor',
+      weight400: 'Normal',
+      weight500: 'Media',
+      weight600: 'Semibold',
+      weight700: 'Bold',
+      weight800: 'Extra bold',
+      italic: 'Cursiva',
+      spacing: 'Espaciado',
+      colorSection: 'Color y legibilidad',
+      textColor: 'Color del texto',
+      background: 'Fondo',
+      outline: 'Contorno',
+      shadow: 'Sombra',
+      forceColor: 'Forzar color en ASS',
+      outlineColor: 'Color del contorno',
+      position: 'Posición',
+      height: 'Altura',
+      alignLabel: 'Alineación horizontal',
+      left: 'Izquierda',
+      center: 'Centro',
+      right: 'Derecha',
+      reset: 'Restablecer',
+      closeBtn: 'Cerrar'
+    },
+    en: {
+      panelTitle: 'Subtitle style',
+      title: 'Subtitles',
+      subtitle: 'Teatro · UGOS',
+      close: 'Close',
+      preview: 'This is how your subtitles will look',
+      presetCine: 'Cinema',
+      presetLegible: 'Legible',
+      presetMinimal: 'Minimal',
+      presetGrande: 'Large',
+      typography: 'Typography',
+      font: 'Font',
+      fontSystem: 'System',
+      custom: 'Custom…',
+      customFont: 'Font name',
+      customPlaceholder: 'e.g. Fira Sans, Inter…',
+      size: 'Size',
+      weight: 'Weight',
+      weight400: 'Normal',
+      weight500: 'Medium',
+      weight600: 'Semibold',
+      weight700: 'Bold',
+      weight800: 'Extra bold',
+      italic: 'Italic',
+      spacing: 'Spacing',
+      colorSection: 'Color & readability',
+      textColor: 'Text color',
+      background: 'Background',
+      outline: 'Outline',
+      shadow: 'Shadow',
+      forceColor: 'Force color on ASS',
+      outlineColor: 'Outline color',
+      position: 'Position',
+      height: 'Height',
+      alignLabel: 'Horizontal alignment',
+      left: 'Left',
+      center: 'Center',
+      right: 'Right',
+      reset: 'Reset',
+      closeBtn: 'Close'
+    }
+  };
+
+  const t = I18N[LANG];
+
   const migrate = (saved) => {
     const merged = { ...DEFAULTS, ...saved };
     if (saved && saved.bold !== undefined && saved.weight === undefined) {
@@ -56,11 +149,11 @@
     try {
       const raw = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
       if (raw) return migrate(raw);
-      // Migración desde la versión anterior.
+      // Migration from the previous version.
       const old = JSON.parse(localStorage.getItem('ugosTeatroSubtitleStyleV1') || 'null');
       if (old) return migrate(old);
     } catch {
-      /* ignora configuraciones corruptas */
+      /* ignore corrupted settings */
     }
     return { ...DEFAULTS };
   };
@@ -103,7 +196,7 @@
     return 'left: 50% !important; right: auto !important; transform: translateX(-50%) !important; text-align: center !important;';
   };
 
-  // ---------- Estilos del reproductor ----------
+  // ---------- Player styles ----------
   const style = document.createElement('style');
   style.id = 'ugos-teatro-subtitle-style';
   (document.head || document.documentElement).appendChild(style);
@@ -116,7 +209,7 @@
       : '';
 
     return `
-      /* Subtítulos externos (SRT/ASS): capa propia del reproductor */
+      /* External subtitles (SRT/ASS): the player's own overlay */
       .current-subtitle-text {
         font-family: ${fontStack()} !important;
         font-size: ${config.size}px !important;
@@ -136,7 +229,7 @@
       }
       ${forceColor}
 
-      /* Subtítulos incrustados en el vídeo / VTT nativos */
+      /* Embedded subtitles / native VTT cues */
       video::cue {
         font-family: ${fontStack()} !important;
         font-size: ${config.size}px !important;
@@ -160,7 +253,7 @@
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(config));
     } catch {
-      /* almacenamiento no disponible */
+      /* storage unavailable */
     }
   };
 
@@ -170,7 +263,9 @@
   host.style.cssText = 'position:fixed;top:58px;right:16px;z-index:2147483647;';
   const root = host.attachShadow({ mode: 'open' });
 
-  const fontOptions = FONTS.map((font) => `<option value="${font.id}">${font.label}</option>`).join('');
+  const fontOptions = FONTS.map((font) =>
+    `<option value="${font.id}">${font.id === 'system' ? t.fontSystem : font.label}</option>`
+  ).join('');
 
   root.innerHTML = `
     <style>
@@ -408,95 +503,95 @@
       .foot button.primary:hover { background: rgba(59,130,246,.3); }
     </style>
     <div class="wrap">
-      <button class="toggle" type="button" title="Estilo de subtítulos" aria-label="Estilo de subtítulos">
+      <button class="toggle" type="button" title="${t.panelTitle}" aria-label="${t.panelTitle}">
         CC<span class="dot"></span>
       </button>
       <section class="panel" hidden>
         <header class="head">
           <div class="brand">
             <span class="logo">Aa</span>
-            <div><strong>Subtítulos</strong><small>Teatro · UGOS</small></div>
+            <div><strong>${t.title}</strong><small>${t.subtitle}</small></div>
           </div>
-          <button class="icon-btn close-top" type="button" title="Cerrar">×</button>
+          <button class="icon-btn close-top" type="button" title="${t.close}">×</button>
         </header>
 
         <div class="preview">
           <div class="scene">
-            <div class="preview-text" id="previewText">Así se verán tus subtítulos</div>
+            <div class="preview-text" id="previewText">${t.preview}</div>
           </div>
         </div>
 
         <div class="presets quick">
-          <button data-preset="cine" type="button">Cine</button>
-          <button data-preset="legible" type="button">Legible</button>
-          <button data-preset="minimal" type="button">Minimal</button>
-          <button data-preset="grande" type="button">Grande</button>
+          <button data-preset="cine" type="button">${t.presetCine}</button>
+          <button data-preset="legible" type="button">${t.presetLegible}</button>
+          <button data-preset="minimal" type="button">${t.presetMinimal}</button>
+          <button data-preset="grande" type="button">${t.presetGrande}</button>
         </div>
 
         <div class="scroll">
           <section class="group">
-            <h3>Tipografía</h3>
+            <h3>${t.typography}</h3>
             <label class="field">
-              <span>Fuente</span>
-              <select id="font">${fontOptions}<option value="custom">Personalizada…</option></select>
+              <span>${t.font}</span>
+              <select id="font">${fontOptions}<option value="custom">${t.custom}</option></select>
             </label>
             <label class="field" id="customWrap" hidden>
-              <span>Nombre de la fuente</span>
-              <input id="customFont" type="text" placeholder="Ej.: Fira Sans, Inter…" autocomplete="off" spellcheck="false">
+              <span>${t.customFont}</span>
+              <input id="customFont" type="text" placeholder="${t.customPlaceholder}" autocomplete="off" spellcheck="false">
             </label>
-            <div class="row"><span>Tamaño</span><output id="v-size"></output></div>
+            <div class="row"><span>${t.size}</span><output id="v-size"></output></div>
             <input id="size" type="range" min="16" max="72" step="1">
             <div class="two">
               <label class="field">
-                <span>Grosor</span>
+                <span>${t.weight}</span>
                 <select id="weight">
-                  <option value="400">Normal</option>
-                  <option value="500">Media</option>
-                  <option value="600">Semibold</option>
-                  <option value="700">Bold</option>
-                  <option value="800">Extra bold</option>
+                  <option value="400">${t.weight400}</option>
+                  <option value="500">${t.weight500}</option>
+                  <option value="600">${t.weight600}</option>
+                  <option value="700">${t.weight700}</option>
+                  <option value="800">${t.weight800}</option>
                 </select>
               </label>
-              <label class="check" style="margin-bottom:7px"><input id="italic" type="checkbox"> Cursiva</label>
+              <label class="check" style="margin-bottom:7px"><input id="italic" type="checkbox"> ${t.italic}</label>
             </div>
-            <div class="row"><span>Espaciado</span><output id="v-letterSpacing"></output></div>
+            <div class="row"><span>${t.spacing}</span><output id="v-letterSpacing"></output></div>
             <input id="letterSpacing" type="range" min="-1" max="4" step="0.5">
           </section>
 
           <section class="group">
-            <h3>Color y legibilidad</h3>
+            <h3>${t.colorSection}</h3>
             <div class="color-row">
               <input id="color" type="color">
-              <div><span>Color del texto</span><code id="v-color"></code></div>
+              <div><span>${t.textColor}</span><code id="v-color"></code></div>
             </div>
-            <div class="row"><span>Fondo</span><output id="v-background"></output></div>
+            <div class="row"><span>${t.background}</span><output id="v-background"></output></div>
             <input id="background" type="range" min="0" max="0.95" step="0.05">
             <div class="checks">
-              <label class="check"><input id="outline" type="checkbox"> Contorno</label>
-              <label class="check"><input id="shadow" type="checkbox"> Sombra</label>
-              <label class="check"><input id="forceColor" type="checkbox"> Forzar color en ASS</label>
+              <label class="check"><input id="outline" type="checkbox"> ${t.outline}</label>
+              <label class="check"><input id="shadow" type="checkbox"> ${t.shadow}</label>
+              <label class="check"><input id="forceColor" type="checkbox"> ${t.forceColor}</label>
             </div>
             <div class="color-row" id="outlineColorRow">
               <input id="outlineColor" type="color">
-              <div><span>Color del contorno</span><code id="v-outlineColor"></code></div>
+              <div><span>${t.outlineColor}</span><code id="v-outlineColor"></code></div>
             </div>
           </section>
 
           <section class="group">
-            <h3>Posición</h3>
-            <div class="row"><span>Altura</span><output id="v-bottom"></output></div>
+            <h3>${t.position}</h3>
+            <div class="row"><span>${t.height}</span><output id="v-bottom"></output></div>
             <input id="bottom" type="range" min="0" max="260" step="5">
-            <div class="segmented" role="group" aria-label="Alineación horizontal">
-              <button data-align="left" type="button">Izquierda</button>
-              <button data-align="center" type="button">Centro</button>
-              <button data-align="right" type="button">Derecha</button>
+            <div class="segmented" role="group" aria-label="${t.alignLabel}">
+              <button data-align="left" type="button">${t.left}</button>
+              <button data-align="center" type="button">${t.center}</button>
+              <button data-align="right" type="button">${t.right}</button>
             </div>
           </section>
         </div>
 
         <footer class="foot">
-          <button id="reset" type="button">Restablecer</button>
-          <button id="close" class="primary" type="button">Cerrar</button>
+          <button id="reset" type="button">${t.reset}</button>
+          <button id="close" class="primary" type="button">${t.closeBtn}</button>
         </footer>
       </section>
     </div>
@@ -586,9 +681,9 @@
     syncUi();
   };
 
-  const bindRange = (input, key, transform = Number) => {
+  const bindRange = (input, key) => {
     input.addEventListener('input', () => {
-      config[key] = transform(input.value);
+      config[key] = Number(input.value);
       update();
     });
   };
@@ -677,14 +772,14 @@
   $('#close').addEventListener('click', () => setPanelOpen(false));
   $('.close-top').addEventListener('click', () => setPanelOpen(false));
 
-  // Al hacer clic fuera del panel, se cierra (sin cerrar al tocar el reproductor encima).
+  // Close when clicking outside the panel (but not when clicking the player).
   document.addEventListener('pointerdown', (event) => {
     if (panel.hidden) return;
     if (event.composedPath().includes(host)) return;
     setPanelOpen(false);
   }, true);
 
-  // Evita que los controles del panel activen atajos del reproductor.
+  // Keep panel controls from triggering player shortcuts.
   for (const type of ['pointerdown', 'mousedown', 'click', 'dblclick', 'keydown', 'wheel']) {
     host.addEventListener(type, (event) => event.stopPropagation());
   }
@@ -703,12 +798,12 @@
     const controls = document.querySelector('.video-contorl');
     if (!controls) return true;
     const style = getComputedStyle(controls);
-    // Ojo: .video-contorl es position:fixed, así que offsetParent siempre es null.
+    // Note: .video-contorl is position:fixed, so offsetParent is always null.
     return style.display !== 'none' && style.visibility !== 'hidden' && style.opacity !== '0';
   };
 
   const syncVisibility = () => {
-    // Con el panel abierto se mantiene visible aunque el reproductor oculte la barra.
+    // Keep the button visible while the panel is open, even if the player hides its bar.
     const visible = playerPresent() && (!panel.hidden || controlsVisible());
     host.style.display = visible ? '' : 'none';
     if (visible && !host.isConnected) mount();
@@ -721,7 +816,7 @@
 
   setInterval(syncVisibility, 250);
 
-  // En el reproductor, el fullscreen es sobre <html>; el panel sigue visible.
+  // In the player, fullscreen applies to <html>, so the panel stays visible.
   document.addEventListener('fullscreenchange', () => {
     const fs = document.fullscreenElement;
     if (fs && fs !== document.documentElement) {

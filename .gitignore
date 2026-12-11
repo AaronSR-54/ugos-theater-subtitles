@@ -1,19 +1,19 @@
-# Sistema
+# OS files
 .DS_Store
 Thumbs.db
 desktop.ini
 
-# Logs y temporales
+# Logs and temporary files
 *.log
 *.tmp
 *.swp
 
-# Paquetes
+# Packages
 *.zip
 *.crx
 *.pem
 
-# Entornos y editores
+# Environments and editors
 node_modules/
 .vscode/
 .idea/

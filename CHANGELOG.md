@@ -1,68 +1,81 @@
 # Changelog
 
-Todas las versiones relevantes de **Teatro UGOS · Subtítulos**.
+All notable changes to **Teatro UGOS · Subtitles**.
 
-El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/)
-y el versionado [SemVer](https://semver.org/lang/es/).
+The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)
+and this project adheres to [Semantic Versioning](https://semver.org/).
+
+## [1.4.0] - 2026-12-11
+
+### Added
+
+- English and Spanish UI. The panel follows the browser language
+  (`navigator.language`) and can be forced with `?ugos-lang=es` or
+  `?ugos-lang=en`.
+- English documentation, metadata and demo page.
+
+### Changed
+
+- Extension name is now **Teatro UGOS · Subtitles**.
+- Repository renamed to `teatro-ugos-subtitles`.
 
 ## [1.3.2] - 2026-12-11
 
-### Cambiado
+### Changed
 
-- El botón CC se baja a `top: 58px` para no solaparse con la X de la ventana de
-  UGOS.
-- El panel se adapta a la altura disponible del reproductor.
+- The CC button moved to `top: 58px` so it no longer overlaps the UGOS window
+  close button.
+- The panel adapts to the available player height.
 
 ## [1.3.1] - 2026-12-11
 
-### Eliminado
+### Removed
 
-- Texto de ayuda que aparecía debajo de los botones del panel.
+- Help text below the panel buttons.
 
 ## [1.3.0] - 2026-12-11
 
-### Añadido
+### Added
 
-- Selector de tipografías y opción de fuente personalizada.
-- Grosor, cursiva y espaciado de letras.
-- Vista previa en directo.
-- Estilos rápidos: Cine, Legible, Minimal y Grande.
-- Contorno con color propio y control de sombra.
-- Alineación horizontal izquierda, centro y derecha.
-- Iconos de la extensión.
+- Font selector and custom font option.
+- Weight, italic and letter spacing.
+- Live preview.
+- Quick presets: Cinema, Legible, Minimal and Large.
+- Outline with custom color and shadow toggle.
+- Left, center and right alignment.
+- Extension icons.
 
-### Cambiado
+### Changed
 
-- Rediseño completo del panel.
-- Migración de la configuración anterior a la clave
-  `ugosTeatroSubtitleStyleV2`.
+- Complete panel redesign.
+- Settings migrated to the `ugosTeatroSubtitleStyleV2` key.
 
 ## [1.2.1] - 2026-12-11
 
-### Corregido
+### Fixed
 
-- El botón CC se ocultaba siempre porque `.video-contorl` usa `position: fixed` y
-  `offsetParent` era `null`. Ahora se comprueba `display`, `visibility` y
-  `opacity`.
+- The CC button was always hidden because `.video-contorl` uses
+  `position: fixed`, so `offsetParent` was `null`. It now checks `display`,
+  `visibility` and `opacity`.
 
 ## [1.2.0] - 2026-12-11
 
-### Añadido
+### Added
 
-- El botón CC sigue a la barra de reproducción y se oculta con ella.
-- El panel permanece visible mientras está abierto.
+- The CC button follows the playback bar and hides with it.
+- The panel stays visible while it is open.
 
 ## [1.1.0] - 2026-12-11
 
-### Añadido
+### Added
 
-- Content script también en `/desktop/*` para cubrir el reproductor embebido.
-- El botón se oculta en el escritorio cuando no hay reproductor.
+- Content script also runs on `/desktop/*` to cover the embedded player.
+- The button is hidden on the desktop when no player is present.
 
 ## [1.0.0] - 2026-12-11
 
-### Añadido
+### Added
 
-- Versión inicial.
-- Ajustes de tamaño, color, fondo y altura de los subtítulos externos.
-- Panel en Shadow DOM y persistencia en `localStorage`.
+- Initial version.
+- Size, color, background and height settings for external subtitles.
+- Shadow DOM panel and `localStorage` persistence.

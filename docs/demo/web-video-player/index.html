@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="es">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Teatro · Demo de subtítulos</title>
+  <title>Teatro · Subtitle demo</title>
   <style>
     :root { color-scheme: dark; }
     * { box-sizing: border-box; }
@@ -13,7 +13,7 @@
       color: #fff;
     }
 
-    /* Escena de fondo, sin imágenes externas */
+    /* Background scene, no external images */
     .scene {
       position: fixed;
       inset: 0;
@@ -61,7 +61,7 @@
       padding: 3px 7px;
     }
 
-    /* Simula la X de la ventana de UGOS para comprobar que el CC no se solapa */
+    /* Simulates the UGOS window X to verify the CC button does not overlap */
     .ugos-close {
       position: fixed;
       top: 10px;
@@ -81,7 +81,7 @@
       pointer-events: none;
     }
 
-    /* Subtítulo de ejemplo: la extensión lo sobreescribe */
+    /* Sample subtitle: the extension overrides it */
     .current-subtitle-text {
       position: absolute;
       left: 50%;
@@ -101,7 +101,7 @@
       pointer-events: none;
     }
 
-    /* Barra de reproducción */
+    /* Playback bar */
     .video-contorl {
       position: fixed;
       left: 0;
@@ -215,23 +215,23 @@
     <span class="tag">demo</span>
   </header>
 
-  <div class="ugos-close" title="Cerrar (simulado)">×</div>
+  <div class="ugos-close" title="Close (simulated)">×</div>
 
-  <div class="current-subtitle-text">La noche cae sobre la ciudad y todo parece posible.</div>
+  <div class="current-subtitle-text">The night falls over the city and everything seems possible.</div>
 
   <div class="video-contorl">
     <div class="progress"><span></span></div>
     <div class="controls">
-      <button type="button" aria-label="Reproducir">
+      <button type="button" aria-label="Play">
         <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
       </button>
       <span class="time">01:42 / 02:18</span>
       <div class="spacer"></div>
-      <button type="button" aria-label="Volumen">
+      <button type="button" aria-label="Volume">
         <svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 4V5L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4.03v8.06A4.5 4.5 0 0 0 16.5 12z"/></svg>
       </button>
-      <button type="button" aria-label="Subtítulos"><span class="cc-icon">CC</span></button>
-      <button type="button" aria-label="Pantalla completa">
+      <button type="button" aria-label="Subtitles"><span class="cc-icon">CC</span></button>
+      <button type="button" aria-label="Fullscreen">
         <svg viewBox="0 0 24 24"><path d="M7 14H5v5h5v-2H7v-3zm0-4V7h3V5H5v5h2zm10 7h-3v2h5v-5h-2v3zm-3-12v2h3v3h2V5h-5z"/></svg>
       </button>
     </div>

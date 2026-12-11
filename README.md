@@ -1,156 +1,169 @@
 <p align="center">
-  <img src="assets/logo-512.png" width="120" alt="Logo de Teatro UGOS · Subtítulos">
+  <img src="assets/logo-512.png" width="120" alt="Teatro UGOS Subtitles logo">
 </p>
 
-<h1 align="center">Teatro UGOS · Subtítulos</h1>
+<h1 align="center">Teatro UGOS · Subtitles</h1>
 
 <p align="center">
-  Extensión de navegador para personalizar los subtítulos del reproductor web de <strong>Teatro</strong> de <strong>UGOS Pro</strong>.
+  Browser extension to customize subtitles in the <strong>Teatro</strong> web player from <strong>UGOS Pro</strong>.
 </p>
 
 <p align="center">
   <img alt="Manifest V3" src="https://img.shields.io/badge/Manifest-V3-3b82f6">
-  <img alt="Sin permisos" src="https://img.shields.io/badge/permisos-ninguno-22c55e">
-  <img alt="Licencia MIT" src="https://img.shields.io/badge/licencia-MIT-yellow">
+  <img alt="No permissions" src="https://img.shields.io/badge/permissions-none-22c55e">
+  <img alt="MIT License" src="https://img.shields.io/badge/license-MIT-yellow">
 </p>
 
-![Panel de ajustes sobre el reproductor](docs/screenshot.png)
+![Settings panel over the player](docs/screenshot.png)
 
 ---
 
-## Índice
+## Table of contents
 
-- [Qué hace](#qué-hace)
-- [Características](#características)
-- [Requisitos](#requisitos)
-- [Instalación](#instalación)
-- [Uso](#uso)
-- [Tipografías](#tipografías)
-- [Solución de problemas](#solución-de-problemas)
-- [Cómo funciona](#cómo-funciona)
-- [Desarrollo](#desarrollo)
-- [Publicar en la Chrome Web Store](#publicar-en-la-chrome-web-store)
-- [Privacidad](#privacidad)
-- [Aviso legal](#aviso-legal)
-- [Licencia](#licencia)
+- [What it does](#what-it-does)
+- [Features](#features)
+- [Requirements](#requirements)
+- [Installation](#installation)
+- [Usage](#usage)
+- [Language](#language)
+- [Fonts](#fonts)
+- [Troubleshooting](#troubleshooting)
+- [How it works](#how-it-works)
+- [Development](#development)
+- [Publishing to the Chrome Web Store](#publishing-to-the-chrome-web-store)
+- [Privacy](#privacy)
+- [Disclaimer](#disclaimer)
+- [License](#license)
 
 ---
 
-## Qué hace
+## What it does
 
-Teatro (la app de vídeo de UGOS Pro) permite elegir pistas de subtítulos, pero su
-reproductor web no ofrece ajustes de aspecto. Esta extensión añade un botón **CC**
-en el reproductor con un panel para cambiar:
+Teatro — the video app in UGOS Pro — lets you pick subtitle tracks, but its web
+player has no appearance settings. This extension adds a **CC** button to the
+player with a panel to change:
 
-- La tipografía.
-- El tamaño, el grosor, la cursiva y el espaciado.
-- El color del texto, el fondo y su transparencia.
-- El contorno y la sombra.
-- La altura y la alineación horizontal.
+- The font.
+- Size, weight, italic and letter spacing.
+- Text color, background and background opacity.
+- Outline and shadow.
+- Vertical position and horizontal alignment.
 
-No modifica el NAS, los archivos de vídeo ni los subtítulos: solo aplica CSS en el
-navegador. Los ajustes se guardan en el propio navegador.
+It does not modify the NAS, the video files or the subtitles: it only applies CSS
+in the browser. Settings are stored in the browser.
 
-![Reproductor con el botón CC](docs/screenshot-player.png)
+![Player with the CC button](docs/screenshot-player.png)
 
-## Características
+## Features
 
-- **Tipografías**: Sistema, Hanken Grotesk, Archivo, Noto Sans, Liberation Sans,
-  Adwaita Sans, Georgia, Fraunces, Anton, Mono y **Personalizada**.
-- **Tamaño** de 16 a 72 px.
-- **Grosor** de normal a extra bold, **cursiva** y **espaciado** de letras.
-- **Color** del texto y **fondo** con opacidad.
-- **Contorno** con color propio y **sombra** para mejorar la legibilidad.
-- **Altura** sobre el borde inferior y alineación **izquierda / centro / derecha**.
-- **Vista previa en directo** dentro del panel.
-- **Estilos rápidos**: Cine, Legible, Minimal y Grande.
-- El botón **CC** sigue a la barra de reproducción: se oculta cuando la barra se
-  oculta (también en pantalla completa) y reaparece al mover el ratón.
-- Si el panel está abierto, el botón y el panel permanecen visibles.
-- Funciona tanto en una ventana aparte como dentro del escritorio de UGOS (iframe).
+- **Fonts**: System, Hanken Grotesk, Archivo, Noto Sans, Liberation Sans,
+  Adwaita Sans, Georgia, Fraunces, Anton, Mono and **Custom**.
+- **Size** from 16 to 72 px.
+- **Weight** from normal to extra bold, **italic** and **letter spacing**.
+- **Text color** and **background** with opacity.
+- **Outline** with a custom color and **shadow** for readability.
+- **Vertical position** and **left / center / right** alignment.
+- **Live preview** inside the panel.
+- **Quick presets**: Cinema, Legible, Minimal and Large.
+- The **CC** button follows the playback bar: it hides when the bar hides
+  (including fullscreen) and comes back when you move the mouse.
+- If the panel is open, the button and panel stay visible.
+- Works both in a separate player window and inside the UGOS desktop (iframe).
+- UI in **English and Spanish**, following the browser language.
 
-## Requisitos
+## Requirements
 
-- Un NAS con **UGOS Pro** y la app **Teatro** instalada.
-- Un navegador basado en Chromium: **Brave**, **Chrome**, **Edge**, **Vivaldi**,
+- A NAS running **UGOS Pro** with the **Teatro** app installed.
+- A Chromium-based browser: **Brave**, **Chrome**, **Edge**, **Vivaldi**,
   **Opera**, etc.
-- Acceso a la interfaz web del NAS.
-- Para instalar la extensión sin publicarla: activar el **modo de desarrollador**
-  del navegador.
+- Access to the NAS web interface.
+- **Developer mode** enabled in the browser to load the extension unpacked.
 
-## Instalación
+## Installation
 
-### 1. Descargar el repositorio
+### 1. Clone the repository
 
 ```bash
-git clone https://github.com/AaronSR-54/teatro-ugos-subtitulos.git
-cd teatro-ugos-subtitulos
+git clone https://github.com/AaronSR-54/teatro-ugos-subtitles.git
+cd teatro-ugos-subtitles
 ```
 
-Si no usas Git, descarga el ZIP desde GitHub y descomprímelo.
+If you do not use Git, download the ZIP from GitHub and extract it.
 
-### 2. Cargar la extensión en el navegador
+### 2. Load the extension in the browser
 
-En **Brave**:
+In **Brave**:
 
-1. Abre `brave://extensions`.
-2. Activa **Modo de desarrollador** (arriba a la derecha).
-3. Pulsa **Cargar descomprimida**.
-4. Selecciona la carpeta **`extension`** del repositorio, no la raíz:
-   `teatro-ugos-subtitulos/extension`.
+1. Open `brave://extensions`.
+2. Enable **Developer mode** (top right).
+3. Click **Load unpacked**.
+4. Select the **`extension`** folder inside the repository, not the repository
+   root: `teatro-ugos-subtitles/extension`.
 
-En **Chrome** es igual usando `chrome://extensions`. En **Edge**,
+In **Chrome** use `chrome://extensions`. In **Edge**, use
 `edge://extensions`.
 
-> La carpeta que debes seleccionar es la que contiene `manifest.json`:
+> Select the folder that contains `manifest.json`:
 >
 > ```text
-> teatro-ugos-subtitulos/
+> teatro-ugos-subtitles/
 > └── extension/
 >     ├── manifest.json
 >     ├── content.js
 >     └── icons/
 > ```
 
-### 3. Abrir Teatro y reproducir algo
+### 3. Open Teatro and play a video
 
-Entra en la interfaz web de tu NAS, abre **Teatro**, reproduce un vídeo y mueve el
-ratón para que aparezca la barra de reproducción. Verás el botón **CC** en la
-esquina superior derecha, debajo de la X de la ventana.
+Open your NAS web interface, launch **Teatro**, play a video and move the mouse so
+the playback bar appears. The **CC** button will show in the top-right corner,
+below the UGOS window close button.
 
-### Actualizar
+### Updating
 
 ```bash
-cd teatro-ugos-subtitulos
+cd teatro-ugos-subtitles
 git pull
 ```
 
-Después, en `brave://extensions`, pulsa **Recargar** en la extensión. Si has
-cambiado de versión, comprueba que el número coincide con el de `manifest.json`.
+Then open `brave://extensions` and click **Reload** on the extension. Make sure the
+version matches the one in `manifest.json`.
 
-## Uso
+## Usage
 
-1. Reproduce un vídeo en Teatro.
-2. Mueve el ratón para mostrar la barra de reproducción.
-3. Pulsa el botón **CC** de la extensión (arriba a la derecha).
-4. Ajusta el estilo. La vista previa del panel se actualiza al instante y el
-   subtítulo real también.
-5. Cierra el panel con **Cerrar** o haciendo clic fuera.
+1. Play a video in Teatro.
+2. Move the mouse to show the playback bar.
+3. Click the extension **CC** button (top right).
+4. Adjust the style. The preview and the real subtitles update live.
+5. Close the panel with **Close** or by clicking outside it.
 
-El botón **CC** de la extensión es distinto del icono **CC** nativo del
-reproductor: el nativo elige la pista de subtítulos; el de la extensión cambia el
-aspecto.
+The extension **CC** button is different from the player's native **CC** icon: the
+native one selects the subtitle track; the extension one changes the appearance.
 
-### Ajustes que se guardan
+### Saved settings
 
-Todo se guarda en `localStorage` del navegador, bajo la clave
-`ugosTeatroSubtitleStyleV2`. No se envía nada al NAS ni a Internet.
+Everything is stored in the browser's `localStorage` under the
+`ugosTeatroSubtitleStyleV2` key. Nothing is sent to the NAS or to the internet.
 
-## Tipografías
+## Language
 
-La lista usa fuentes del sistema. Si una fuente no está instalada en el equipo, el
-navegador usará la siguiente de la lista. En **Fuente → Personalizada…** puedes
-escribir el nombre exacto de cualquier fuente instalada, por ejemplo:
+The panel follows the browser language:
+
+- Spanish browser → Spanish UI.
+- Any other language → English UI.
+
+You can force a language with the `ugos-lang` query parameter on the player URL:
+
+```text
+?ugos-lang=es
+?ugos-lang=en
+```
+
+## Fonts
+
+The font list uses system fonts. If a font is not installed, the browser falls
+back to the next one in the stack. Use **Font → Custom…** to type the exact name
+of any installed font, for example:
 
 ```text
 Fira Sans
@@ -158,82 +171,80 @@ Inter
 IBM Plex Sans
 ```
 
-En Linux puedes ver las fuentes disponibles con:
+On Linux you can list available fonts with:
 
 ```bash
 fc-list : family | sort -u
 ```
 
-## Solución de problemas
+## Troubleshooting
 
-### No aparece el botón CC
+### The CC button does not appear
 
-- Comprueba que estás **dentro del reproductor**, no en el escritorio de UGOS.
-  En el escritorio el botón se oculta a propósito.
-- Mueve el ratón: el botón sigue a la barra de reproducción y se oculta con ella.
-- Recarga la extensión en `brave://extensions`.
-- Recarga la pestaña del NAS con `F5`.
-- Abre la consola del navegador (`F12`) y comprueba que no hay errores de la
-  extensión.
+- Make sure you are **inside the player**, not on the UGOS desktop. The button is
+  intentionally hidden on the desktop.
+- Move the mouse: the button follows the playback bar and hides with it.
+- Reload the extension in `brave://extensions`.
+- Reload the NAS tab with `F5`.
+- Open the browser console (`F12`) and check for extension errors.
 
-### La extensión no aparece en la lista
+### The extension is not listed
 
-Asegúrate de haber seleccionado la carpeta **`extension`**, la que contiene
-`manifest.json`. Si seleccionas la raíz del repositorio, el navegador no encuentra
-el manifest.
+Make sure you selected the **`extension`** folder, the one containing
+`manifest.json`. Selecting the repository root will not work.
 
-### El botón se solapa con algo
+### The button overlaps something
 
-La posición del botón está en `extension/content.js`:
+The button position is in `extension/content.js`:
 
 ```js
 host.style.cssText = 'position:fixed;top:58px;right:16px;z-index:2147483647;';
 ```
 
-Cambia `top` o `right` y pulsa **Recargar** en la página de extensiones.
+Change `top` or `right` and click **Reload** on the extensions page.
 
-### Los subtítulos incrustados no cambian igual
+### Embedded subtitles do not change the same way
 
-La extensión funciona perfectamente con subtítulos **externos SRT/ASS** (los que
-Teatro carga en su propia capa). En pistas **incrustadas** dentro del vídeo, el
-navegador las pinta de forma nativa: tamaño, color y tipografía suelen funcionar,
-pero la posición y la alineación pueden no responder en todos los navegadores.
+The extension works best with **external SRT/ASS subtitles** (the ones Teatro
+loads in its own overlay). For **embedded** tracks, the browser renders them
+natively: size, color and font usually work, but position and alignment may not
+respond in every browser.
 
-### Una fuente no se aplica
+### A font is not applied
 
-No está instalada en ese equipo. Elige otra o usa **Personalizada** con el nombre
-exacto. La lista de fuentes está en `extension/content.js`, en el array `FONTS`.
+It is not installed on that machine. Pick another one or use **Custom** with the
+exact name. The font list is in `extension/content.js`, in the `FONTS` array.
 
-### La extensión desapareció después de mover la carpeta
+### The extension disappeared after moving the folder
 
-Vuelve a cargarla desde la ruta nueva con **Cargar descomprimida**. Chrome guarda
-la ruta de la carpeta, así que mover el proyecto rompe la instalación anterior.
+Load it again from the new path with **Load unpacked**. Chrome stores the folder
+path, so moving the project breaks the previous installation.
 
-## Cómo funciona
+## How it works
 
-- `extension/manifest.json` declara un **content script** para las rutas del
-  reproductor de Teatro.
-- `extension/content.js` inyecta una hoja de estilo y crea un panel aislado en un
-  **Shadow DOM** para que el CSS de UGOS no lo afecte.
-- El estilo se aplica a `.current-subtitle-text` (subtítulos externos de Teatro) y
-  a `video::cue` (pistas nativas).
-- La visibilidad del botón se sincroniza con `.video-contorl`, la barra de
-  reproducción del reproductor.
-- No hay `background`, ni `permissions`, ni peticiones de red.
+- `extension/manifest.json` declares a **content script** for the Teatro player
+  routes.
+- `extension/content.js` injects a stylesheet and creates an isolated **Shadow
+  DOM** panel so the UGOS CSS cannot affect it.
+- Styles are applied to `.current-subtitle-text` (external Teatro subtitles) and
+  to `video::cue` (native tracks).
+- Button visibility is synchronized with `.video-contorl`, the player playback
+  bar.
+- There is no background script, no permissions and no network requests.
 
-### Estructura del repositorio
+### Project structure
 
 ```text
-teatro-ugos-subtitulos/
-├── extension/               # Extensión que se carga en el navegador
+teatro-ugos-subtitles/
+├── extension/               # Extension loaded by the browser
 │   ├── manifest.json
 │   ├── content.js
 │   └── icons/
-├── assets/                  # Logo original y PNG grande
+├── assets/                  # Source logo and large PNG
 ├── docs/
-│   ├── screenshot.png       # Captura con el panel abierto
+│   ├── screenshot.png       # Panel open
 │   ├── screenshot-player.png
-│   └── demo/                # Página de demostración
+│   └── demo/                # Local demo page
 ├── scripts/
 │   └── serve-demo.sh
 ├── README.md
@@ -242,73 +253,73 @@ teatro-ugos-subtitulos/
 └── .gitignore
 ```
 
-## Desarrollo
+## Development
 
-No hay build ni dependencias: se edita `extension/content.js` y se recarga la
-extensión.
+There is no build step and there are no dependencies: edit
+`extension/content.js` and reload the extension.
 
-### Demo local
+### Local demo
 
-El repositorio incluye una página que imita al reproductor para probar la
-extensión sin necesidad de un NAS:
+The repository includes a page that mimics the player, so you can test the
+extension without a NAS:
 
 ```bash
 ./scripts/serve-demo.sh
 ```
 
-Abre `http://localhost:8899/web-video-player/` y pulsa el botón **CC**. La página
-está en `docs/demo/web-video-player/index.html`.
+Open `http://localhost:8899/web-video-player/` and click the **CC** button. The
+page lives at `docs/demo/web-video-player/index.html`.
 
-### Probar cambios
+### Testing changes
 
-1. Edita `extension/content.js` o `extension/manifest.json`.
-2. En `brave://extensions`, pulsa **Recargar**.
-3. Recarga la pestaña del reproductor o la demo.
+1. Edit `extension/content.js` or `extension/manifest.json`.
+2. Open `brave://extensions` and click **Reload**.
+3. Reload the player tab or the demo page.
 
-### Publicar una versión
+### Release a version
 
-1. Sube el número de versión en `extension/manifest.json`.
-2. Añade la entrada correspondiente en `CHANGELOG.md`.
-3. Crea el ZIP con `manifest.json` en la raíz:
+1. Bump the version in `extension/manifest.json`.
+2. Add an entry to `CHANGELOG.md`.
+3. Build the ZIP with `manifest.json` at the root:
 
    ```bash
    cd extension
-   zip -r ../teatro-ugos-subtitulos.zip .
+   zip -r ../teatro-ugos-subtitles.zip .
    ```
 
-4. Sube ese ZIP a la Chrome Web Store o distribúyelo manualmente.
+4. Upload that ZIP to the Chrome Web Store or distribute it manually.
 
-## Publicar en la Chrome Web Store
+## Publishing to the Chrome Web Store
 
-Publicar no es obligatorio. Si quieres hacerlo:
+Publishing is optional. If you want to do it:
 
-- Cuenta de desarrollador: **5 USD una vez**, email verificado y 2FA.
-- Ficha: icono 128×128, al menos una captura 1280×800 o 640×400, descripción y
-  categoría.
-- Política de privacidad pública: recomendable (y normalmente necesaria al usar
+- Developer account: **one-time $5 fee**, verified email and 2FA.
+- Listing: 128×128 icon, at least one 1280×800 or 640×400 screenshot,
+  description and category.
+- A public privacy policy is recommended (and usually required when using
   content scripts).
-- Revisión: entre unas horas y varios días; con permisos de host amplios puede
-  alargarse.
-- La extensión no recopila datos, no usa código remoto y no pide permisos, lo que
-  facilita la revisión.
+- Review: from a few hours to several days; broad host permissions can make it
+  longer.
+- This extension collects no data, uses no remote code and requests no
+  permissions, which makes review easier.
 
-Para una instalación sencilla en varios equipos sin publicar en la store, también
-puedes usar una lista **unlisted** (solo por enlace) o distribuir el ZIP.
+For easy installation on several devices without a public store listing, you can
+also use an **unlisted** listing (link only) or distribute the ZIP.
 
-## Privacidad
+## Privacy
 
-- No se recopilan datos personales.
-- No se hacen peticiones de red.
-- No se envía información al NAS ni a terceros.
-- No se ejecuta código remoto.
-- Solo se guarda la configuración de estilo en `localStorage` del navegador.
+- No personal data is collected.
+- No network requests are made.
+- No information is sent to the NAS or to third parties.
+- No remote code is executed.
+- Only the style configuration is stored in the browser's `localStorage`.
 
-## Aviso legal
+## Disclaimer
 
-Proyecto **no oficial**. No está afiliado, asociado ni respaldado por UGREEN.
-«UGOS», «UGOS Pro» y «Teatro» son marcas de sus respectivos propietarios y se usan
-aquí únicamente para describir la compatibilidad.
+**Unofficial** project. It is not affiliated with, associated with or endorsed by
+UGREEN. “UGOS”, “UGOS Pro” and “Teatro” are trademarks of their respective owners
+and are used here only to describe compatibility.
 
-## Licencia
+## License
 
 [MIT](LICENSE) © 2026 Aarón Sanz Roca
