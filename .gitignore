@@ -1,0 +1,19 @@
+# Sistema
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Logs y temporales
+*.log
+*.tmp
+*.swp
+
+# Paquetes
+*.zip
+*.crx
+*.pem
+
+# Entornos y editores
+node_modules/
+.vscode/
+.idea/

@@ -1,0 +1,26 @@
+{
+  "manifest_version": 3,
+  "name": "Teatro UGOS · Subtítulos",
+  "short_name": "Teatro subs",
+  "version": "1.3.2",
+  "description": "Ajusta tamaño, tipografía, color, fondo y posición de los subtítulos en el reproductor web de Teatro (UGOS).",
+  "homepage_url": "https://github.com/AaronSR-54/teatro-ugos-subtitulos",
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "*://*/desktop/web-video-player/*",
+        "*://*/web-video-player/*",
+        "*://*/desktop/*"
+      ],
+      "js": ["content.js"],
+      "run_at": "document_idle",
+      "all_frames": true
+    }
+  ]
+}
