@@ -1,6 +1,6 @@
 # Changelog
 
-All notable changes to **Teatro UGOS · Subtitles**.
+All notable changes to **UGOS Theater · Subtitles**.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)
 and this project adheres to [Semantic Versioning](https://semver.org/).
@@ -9,15 +9,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ### Added
 
-- English and Spanish UI. The panel follows the browser language
-  (`navigator.language`) and can be forced with `?ugos-lang=es` or
-  `?ugos-lang=en`.
+- English and Spanish UI with an **EN / ES** switch in the panel header. The
+  panel follows the browser language by default, the switch choice is saved, and
+  `?ugos-lang=es` or `?ugos-lang=en` can force a language.
 - English documentation, metadata and demo page.
+- Migration from the old `ugosTeatroSubtitleStyleV*` storage keys.
 
 ### Changed
 
-- Extension name is now **Teatro UGOS · Subtitles**.
-- Repository renamed to `teatro-ugos-subtitles`.
+- Extension name is now **UGOS Theater · Subtitles**.
+- Repository renamed to `ugos-theater-subtitles`.
 
 ## [1.3.2] - 2026-12-11
 
@@ -48,7 +49,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 ### Changed
 
 - Complete panel redesign.
-- Settings migrated to the `ugosTeatroSubtitleStyleV2` key.
+- Settings migrated to the `ugosTheaterSubtitleStyleV2` key.
 
 ## [1.2.1] - 2026-12-11
 

@@ -1,11 +1,11 @@
 <p align="center">
-  <img src="assets/logo-512.png" width="120" alt="Teatro UGOS Subtitles logo">
+  <img src="assets/logo-512.png" width="120" alt="UGOS Theater Subtitles logo">
 </p>
 
-<h1 align="center">Teatro UGOS · Subtitles</h1>
+<h1 align="center">UGOS Theater · Subtitles</h1>
 
 <p align="center">
-  Browser extension to customize subtitles in the <strong>Teatro</strong> web player from <strong>UGOS Pro</strong>.
+  Browser extension to customize subtitles in the <strong>Theater</strong> web player from <strong>UGOS Pro</strong>.
 </p>
 
 <p align="center">
@@ -39,7 +39,7 @@
 
 ## What it does
 
-Teatro — the video app in UGOS Pro — lets you pick subtitle tracks, but its web
+Theater — the video app in UGOS Pro — lets you pick subtitle tracks, but its web
 player has no appearance settings. This extension adds a **CC** button to the
 player with a panel to change:
 
@@ -73,7 +73,7 @@ in the browser. Settings are stored in the browser.
 
 ## Requirements
 
-- A NAS running **UGOS Pro** with the **Teatro** app installed.
+- A NAS running **UGOS Pro** with the **Theater** app installed.
 - A Chromium-based browser: **Brave**, **Chrome**, **Edge**, **Vivaldi**,
   **Opera**, etc.
 - Access to the NAS web interface.
@@ -84,8 +84,8 @@ in the browser. Settings are stored in the browser.
 ### 1. Clone the repository
 
 ```bash
-git clone https://github.com/AaronSR-54/teatro-ugos-subtitles.git
-cd teatro-ugos-subtitles
+git clone https://github.com/AaronSR-54/ugos-theater-subtitles.git
+cd ugos-theater-subtitles
 ```
 
 If you do not use Git, download the ZIP from GitHub and extract it.
@@ -98,7 +98,7 @@ In **Brave**:
 2. Enable **Developer mode** (top right).
 3. Click **Load unpacked**.
 4. Select the **`extension`** folder inside the repository, not the repository
-   root: `teatro-ugos-subtitles/extension`.
+   root: `ugos-theater-subtitles/extension`.
 
 In **Chrome** use `chrome://extensions`. In **Edge**, use
 `edge://extensions`.
@@ -106,23 +106,23 @@ In **Chrome** use `chrome://extensions`. In **Edge**, use
 > Select the folder that contains `manifest.json`:
 >
 > ```text
-> teatro-ugos-subtitles/
+> ugos-theater-subtitles/
 > └── extension/
 >     ├── manifest.json
 >     ├── content.js
 >     └── icons/
 > ```
 
-### 3. Open Teatro and play a video
+### 3. Open Theater and play a video
 
-Open your NAS web interface, launch **Teatro**, play a video and move the mouse so
+Open your NAS web interface, launch **Theater**, play a video and move the mouse so
 the playback bar appears. The **CC** button will show in the top-right corner,
 below the UGOS window close button.
 
 ### Updating
 
 ```bash
-cd teatro-ugos-subtitles
+cd ugos-theater-subtitles
 git pull
 ```
 
@@ -131,7 +131,7 @@ version matches the one in `manifest.json`.
 
 ## Usage
 
-1. Play a video in Teatro.
+1. Play a video in Theater.
 2. Move the mouse to show the playback bar.
 3. Click the extension **CC** button (top right).
 4. Adjust the style. The preview and the real subtitles update live.
@@ -143,16 +143,19 @@ native one selects the subtitle track; the extension one changes the appearance.
 ### Saved settings
 
 Everything is stored in the browser's `localStorage` under the
-`ugosTeatroSubtitleStyleV2` key. Nothing is sent to the NAS or to the internet.
+`ugosTheaterSubtitleStyleV2` key. Nothing is sent to the NAS or to the internet.
 
 ## Language
 
-The panel follows the browser language:
+The panel includes an **EN / ES** switch in the header and follows the browser
+language by default:
 
 - Spanish browser → Spanish UI.
 - Any other language → English UI.
+- The switch selection is saved for the browser.
 
-You can force a language with the `ugos-lang` query parameter on the player URL:
+You can also force a language with the `ugos-lang` query parameter on the player
+URL:
 
 ```text
 ?ugos-lang=es
@@ -205,7 +208,7 @@ Change `top` or `right` and click **Reload** on the extensions page.
 
 ### Embedded subtitles do not change the same way
 
-The extension works best with **external SRT/ASS subtitles** (the ones Teatro
+The extension works best with **external SRT/ASS subtitles** (the ones Theater
 loads in its own overlay). For **embedded** tracks, the browser renders them
 natively: size, color and font usually work, but position and alignment may not
 respond in every browser.
@@ -222,11 +225,11 @@ path, so moving the project breaks the previous installation.
 
 ## How it works
 
-- `extension/manifest.json` declares a **content script** for the Teatro player
+- `extension/manifest.json` declares a **content script** for the Theater player
   routes.
 - `extension/content.js` injects a stylesheet and creates an isolated **Shadow
   DOM** panel so the UGOS CSS cannot affect it.
-- Styles are applied to `.current-subtitle-text` (external Teatro subtitles) and
+- Styles are applied to `.current-subtitle-text` (external Theater subtitles) and
   to `video::cue` (native tracks).
 - Button visibility is synchronized with `.video-contorl`, the player playback
   bar.
@@ -235,7 +238,7 @@ path, so moving the project breaks the previous installation.
 ### Project structure
 
 ```text
-teatro-ugos-subtitles/
+ugos-theater-subtitles/
 ├── extension/               # Extension loaded by the browser
 │   ├── manifest.json
 │   ├── content.js
@@ -284,7 +287,7 @@ page lives at `docs/demo/web-video-player/index.html`.
 
    ```bash
    cd extension
-   zip -r ../teatro-ugos-subtitles.zip .
+   zip -r ../ugos-theater-subtitles.zip .
    ```
 
 4. Upload that ZIP to the Chrome Web Store or distribute it manually.
@@ -317,7 +320,7 @@ also use an **unlisted** listing (link only) or distribute the ZIP.
 ## Disclaimer
 
 **Unofficial** project. It is not affiliated with, associated with or endorsed by
-UGREEN. “UGOS”, “UGOS Pro” and “Teatro” are trademarks of their respective owners
+UGREEN. “UGOS”, “UGOS Pro” and “Theater” are trademarks of their respective owners
 and are used here only to describe compatibility.
 
 ## License

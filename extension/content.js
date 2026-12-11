@@ -1,10 +1,12 @@
-/* Teatro UGOS · Subtitles
+/* UGOS Theater · Subtitles
  * Style panel for the UGOS Theater web player.
  */
 (() => {
   'use strict';
 
-  const STORAGE_KEY = 'ugosTeatroSubtitleStyleV2';
+  const STORAGE_KEY = 'ugosTheaterSubtitleStyleV2';
+  const LEGACY_STORAGE_KEYS = ['ugosTeatroSubtitleStyleV2', 'ugosTeatroSubtitleStyleV1'];
+  const LANG_STORAGE_KEY = 'ugosTheaterSubtitleLang';
 
   const DEFAULTS = Object.freeze({
     size: 34,
@@ -43,17 +45,11 @@
     grande: { font: 'archivo', size: 52, weight: '700', italic: false, letterSpacing: 0, background: 0.25, bottom: 110, outline: true, shadow: true, align: 'center' }
   };
 
-  const LANG = (() => {
-    const forced = new URLSearchParams(location.search).get('ugos-lang');
-    if (forced === 'es' || forced === 'en') return forced;
-    return (navigator.language || 'en').toLowerCase().startsWith('es') ? 'es' : 'en';
-  })();
-
   const I18N = {
     es: {
       panelTitle: 'Estilo de subtítulos',
       title: 'Subtítulos',
-      subtitle: 'Teatro · UGOS',
+      subtitle: 'UGOS Theater',
       close: 'Cerrar',
       preview: 'Así se verán tus subtítulos',
       presetCine: 'Cine',
@@ -94,7 +90,7 @@
     en: {
       panelTitle: 'Subtitle style',
       title: 'Subtitles',
-      subtitle: 'Teatro · UGOS',
+      subtitle: 'UGOS Theater',
       close: 'Close',
       preview: 'This is how your subtitles will look',
       presetCine: 'Cinema',
@@ -134,7 +130,20 @@
     }
   };
 
-  const t = I18N[LANG];
+  const getLang = () => {
+    const forced = new URLSearchParams(location.search).get('ugos-lang');
+    if (forced === 'es' || forced === 'en') return forced;
+    try {
+      const saved = localStorage.getItem(LANG_STORAGE_KEY);
+      if (saved === 'es' || saved === 'en') return saved;
+    } catch {
+      /* storage unavailable */
+    }
+    return (navigator.language || 'en').toLowerCase().startsWith('es') ? 'es' : 'en';
+  };
+
+  let lang = getLang();
+  let t = I18N[lang];
 
   const migrate = (saved) => {
     const merged = { ...DEFAULTS, ...saved };
@@ -149,9 +158,11 @@
     try {
       const raw = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
       if (raw) return migrate(raw);
-      // Migration from the previous version.
-      const old = JSON.parse(localStorage.getItem('ugosTeatroSubtitleStyleV1') || 'null');
-      if (old) return migrate(old);
+      // Migration from previous keys.
+      for (const key of LEGACY_STORAGE_KEYS) {
+        const old = JSON.parse(localStorage.getItem(key) || 'null');
+        if (old) return migrate(old);
+      }
     } catch {
       /* ignore corrupted settings */
     }
@@ -198,7 +209,7 @@
 
   // ---------- Player styles ----------
   const style = document.createElement('style');
-  style.id = 'ugos-teatro-subtitle-style';
+  style.id = 'ugos-theater-subtitle-style';
   (document.head || document.documentElement).appendChild(style);
 
   const buildCss = () => {
@@ -259,12 +270,12 @@
 
   // ---------- Panel ----------
   const host = document.createElement('div');
-  host.id = 'ugos-teatro-subtitle-ui';
+  host.id = 'ugos-theater-subtitle-ui';
   host.style.cssText = 'position:fixed;top:58px;right:16px;z-index:2147483647;';
   const root = host.attachShadow({ mode: 'open' });
 
   const fontOptions = FONTS.map((font) =>
-    `<option value="${font.id}">${font.id === 'system' ? t.fontSystem : font.label}</option>`
+    `<option value="${font.id}"${font.id === 'system' ? ' data-i18n="fontSystem"' : ''}>${font.id === 'system' ? t.fontSystem : font.label}</option>`
   ).join('');
 
   root.innerHTML = `
@@ -333,6 +344,22 @@
         font: 400 18px/1 system-ui, sans-serif; cursor: pointer;
       }
       .icon-btn:hover { background: rgba(255,255,255,.08); color: #fff; }
+
+      .lang-switch {
+        display: flex; gap: 2px; padding: 2px; margin-right: 2px;
+        border-radius: 7px;
+        border: 1px solid rgba(255,255,255,.1);
+        background: rgba(255,255,255,.04);
+      }
+      .lang-switch button {
+        width: 26px; height: 22px;
+        border: 0; border-radius: 5px;
+        background: transparent; color: #8d95a3;
+        font: 600 9.5px system-ui, sans-serif; letter-spacing: .3px;
+        cursor: pointer;
+      }
+      .lang-switch button:hover { color: #fff; }
+      .lang-switch button.active { background: rgba(59,130,246,.24); color: #b7d2ff; }
 
       .preview {
         padding: 12px 14px 10px;
@@ -503,95 +530,99 @@
       .foot button.primary:hover { background: rgba(59,130,246,.3); }
     </style>
     <div class="wrap">
-      <button class="toggle" type="button" title="${t.panelTitle}" aria-label="${t.panelTitle}">
+      <button class="toggle" type="button" title="${t.panelTitle}" aria-label="${t.panelTitle}" data-i18n-title="panelTitle" data-i18n-aria="panelTitle">
         CC<span class="dot"></span>
       </button>
       <section class="panel" hidden>
         <header class="head">
           <div class="brand">
             <span class="logo">Aa</span>
-            <div><strong>${t.title}</strong><small>${t.subtitle}</small></div>
+            <div><strong data-i18n="title">${t.title}</strong><small data-i18n="subtitle">${t.subtitle}</small></div>
           </div>
-          <button class="icon-btn close-top" type="button" title="${t.close}">×</button>
+          <div class="lang-switch" role="group" aria-label="Language">
+            <button type="button" data-lang="en">EN</button>
+            <button type="button" data-lang="es">ES</button>
+          </div>
+          <button class="icon-btn close-top" type="button" title="${t.close}" data-i18n-title="close">×</button>
         </header>
 
         <div class="preview">
           <div class="scene">
-            <div class="preview-text" id="previewText">${t.preview}</div>
+            <div class="preview-text" id="previewText" data-i18n="preview">${t.preview}</div>
           </div>
         </div>
 
         <div class="presets quick">
-          <button data-preset="cine" type="button">${t.presetCine}</button>
-          <button data-preset="legible" type="button">${t.presetLegible}</button>
-          <button data-preset="minimal" type="button">${t.presetMinimal}</button>
-          <button data-preset="grande" type="button">${t.presetGrande}</button>
+          <button data-preset="cine" type="button" data-i18n="presetCine">${t.presetCine}</button>
+          <button data-preset="legible" type="button" data-i18n="presetLegible">${t.presetLegible}</button>
+          <button data-preset="minimal" type="button" data-i18n="presetMinimal">${t.presetMinimal}</button>
+          <button data-preset="grande" type="button" data-i18n="presetGrande">${t.presetGrande}</button>
         </div>
 
         <div class="scroll">
           <section class="group">
-            <h3>${t.typography}</h3>
+            <h3 data-i18n="typography">${t.typography}</h3>
             <label class="field">
-              <span>${t.font}</span>
-              <select id="font">${fontOptions}<option value="custom">${t.custom}</option></select>
+              <span data-i18n="font">${t.font}</span>
+              <select id="font">${fontOptions}<option value="custom" data-i18n="custom">${t.custom}</option></select>
             </label>
             <label class="field" id="customWrap" hidden>
-              <span>${t.customFont}</span>
-              <input id="customFont" type="text" placeholder="${t.customPlaceholder}" autocomplete="off" spellcheck="false">
+              <span data-i18n="customFont">${t.customFont}</span>
+              <input id="customFont" type="text" placeholder="${t.customPlaceholder}" data-i18n-placeholder="customPlaceholder" autocomplete="off" spellcheck="false">
             </label>
-            <div class="row"><span>${t.size}</span><output id="v-size"></output></div>
+            <div class="row"><span data-i18n="size">${t.size}</span><output id="v-size"></output></div>
             <input id="size" type="range" min="16" max="72" step="1">
             <div class="two">
               <label class="field">
-                <span>${t.weight}</span>
+                <span data-i18n="weight">${t.weight}</span>
                 <select id="weight">
-                  <option value="400">${t.weight400}</option>
-                  <option value="500">${t.weight500}</option>
-                  <option value="600">${t.weight600}</option>
-                  <option value="700">${t.weight700}</option>
-                  <option value="800">${t.weight800}</option>
+                  <option value="400" data-i18n="weight400">${t.weight400}</option>
+                  <option value="500" data-i18n="weight500">${t.weight500}</option>
+                  <option value="600" data-i18n="weight600">${t.weight600}</option>
+                  <option value="700" data-i18n="weight700">${t.weight700}</option>
+                  <option value="800" data-i18n="weight800">${t.weight800}</option>
                 </select>
               </label>
-              <label class="check" style="margin-bottom:7px"><input id="italic" type="checkbox"> ${t.italic}</label>
+              <label class="check" style="margin-bottom:7px"><input id="italic" type="checkbox"> <span data-i18n="italic">${t.italic}</span></label>
             </div>
-            <div class="row"><span>${t.spacing}</span><output id="v-letterSpacing"></output></div>
+            <div class="row"><span data-i18n="spacing">${t.spacing}</span><output id="v-letterSpacing"></output></div>
             <input id="letterSpacing" type="range" min="-1" max="4" step="0.5">
           </section>
 
           <section class="group">
-            <h3>${t.colorSection}</h3>
+            <h3 data-i18n="colorSection">${t.colorSection}</h3>
             <div class="color-row">
               <input id="color" type="color">
-              <div><span>${t.textColor}</span><code id="v-color"></code></div>
+              <div><span data-i18n="textColor">${t.textColor}</span><code id="v-color"></code></div>
             </div>
-            <div class="row"><span>${t.background}</span><output id="v-background"></output></div>
+            <div class="row"><span data-i18n="background">${t.background}</span><output id="v-background"></output></div>
             <input id="background" type="range" min="0" max="0.95" step="0.05">
             <div class="checks">
-              <label class="check"><input id="outline" type="checkbox"> ${t.outline}</label>
-              <label class="check"><input id="shadow" type="checkbox"> ${t.shadow}</label>
-              <label class="check"><input id="forceColor" type="checkbox"> ${t.forceColor}</label>
+              <label class="check"><input id="outline" type="checkbox"> <span data-i18n="outline">${t.outline}</span></label>
+              <label class="check"><input id="shadow" type="checkbox"> <span data-i18n="shadow">${t.shadow}</span></label>
+              <label class="check"><input id="forceColor" type="checkbox"> <span data-i18n="forceColor">${t.forceColor}</span></label>
             </div>
             <div class="color-row" id="outlineColorRow">
               <input id="outlineColor" type="color">
-              <div><span>${t.outlineColor}</span><code id="v-outlineColor"></code></div>
+              <div><span data-i18n="outlineColor">${t.outlineColor}</span><code id="v-outlineColor"></code></div>
             </div>
           </section>
 
           <section class="group">
-            <h3>${t.position}</h3>
-            <div class="row"><span>${t.height}</span><output id="v-bottom"></output></div>
+            <h3 data-i18n="position">${t.position}</h3>
+            <div class="row"><span data-i18n="height">${t.height}</span><output id="v-bottom"></output></div>
             <input id="bottom" type="range" min="0" max="260" step="5">
-            <div class="segmented" role="group" aria-label="${t.alignLabel}">
-              <button data-align="left" type="button">${t.left}</button>
-              <button data-align="center" type="button">${t.center}</button>
-              <button data-align="right" type="button">${t.right}</button>
+            <div class="segmented" role="group" aria-label="${t.alignLabel}" data-i18n-aria="alignLabel">
+              <button data-align="left" type="button" data-i18n="left">${t.left}</button>
+              <button data-align="center" type="button" data-i18n="center">${t.center}</button>
+              <button data-align="right" type="button" data-i18n="right">${t.right}</button>
             </div>
           </section>
         </div>
 
         <footer class="foot">
-          <button id="reset" type="button">${t.reset}</button>
-          <button id="close" class="primary" type="button">${t.closeBtn}</button>
+          <button id="reset" type="button" data-i18n="reset">${t.reset}</button>
+          <button id="close" class="primary" type="button" data-i18n="closeBtn">${t.closeBtn}</button>
         </footer>
       </section>
     </div>
@@ -616,6 +647,38 @@
     shadow: $('#shadow'),
     forceColor: $('#forceColor')
   };
+
+  const applyLanguage = () => {
+    root.querySelectorAll('[data-i18n]').forEach((el) => {
+      el.textContent = t[el.dataset.i18n];
+    });
+    root.querySelectorAll('[data-i18n-title]').forEach((el) => {
+      el.title = t[el.dataset.i18nTitle];
+    });
+    root.querySelectorAll('[data-i18n-aria]').forEach((el) => {
+      el.setAttribute('aria-label', t[el.dataset.i18nAria]);
+    });
+    root.querySelectorAll('[data-i18n-placeholder]').forEach((el) => {
+      el.placeholder = t[el.dataset.i18nPlaceholder];
+    });
+    root.querySelectorAll('.lang-switch button').forEach((el) => {
+      el.classList.toggle('active', el.dataset.lang === lang);
+    });
+  };
+
+  root.querySelectorAll('.lang-switch button').forEach((button) => {
+    button.addEventListener('click', () => {
+      if (button.dataset.lang === lang) return;
+      lang = button.dataset.lang;
+      t = I18N[lang];
+      try {
+        localStorage.setItem(LANG_STORAGE_KEY, lang);
+      } catch {
+        /* storage unavailable */
+      }
+      applyLanguage();
+    });
+  });
 
   const setFill = (input) => {
     const min = Number(input.min);
@@ -811,6 +874,7 @@
 
   applyStyles();
   syncUi();
+  applyLanguage();
   mount();
   syncVisibility();
 

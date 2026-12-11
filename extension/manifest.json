@@ -1,10 +1,10 @@
 {
   "manifest_version": 3,
-  "name": "Teatro UGOS · Subtitles",
-  "short_name": "Teatro subs",
+  "name": "UGOS Theater · Subtitles",
+  "short_name": "Theater subs",
   "version": "1.4.0",
   "description": "Customize the size, font, color, background and position of subtitles in the UGOS Theater web player.",
-  "homepage_url": "https://github.com/AaronSR-54/teatro-ugos-subtitles",
+  "homepage_url": "https://github.com/AaronSR-54/ugos-theater-subtitles",
   "icons": {
     "16": "icons/icon16.png",
     "32": "icons/icon32.png",
